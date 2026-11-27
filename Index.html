@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Calculateur Logistique Linge</title>
+
+  <!-- PWA / Mobile Meta Tags -->
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Linge Hôtel" />
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1e293b;
+      --primary-hover: #334155;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--primary);
+      color: #fff;
+      padding-top: var(--safe-top);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.12);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #0369a1;
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    /* Navigation Tabs */
+    nav.tabs {
+      background: #1e293b;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav.tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tabs-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      padding: 0 12px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: #e2e8f0;
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      border-bottom-color: #38bdf8;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 16px calc(32px + var(--safe-bottom));
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Activity Grid */
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .activity-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .activity-label {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .activity-impact {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .dual-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 10px;
+      min-height: 40px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .input-blue {
+      background: #eff6ff !important;
+      border-color: #93c5fd !important;
+    }
+
+    /* Responsive Linen Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      background: #fff;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
+    }
+
+    .step-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .stock-input {
+      width: 78px !important;
+      text-align: center;
+      padding: 6px 6px !important;
+      min-height: 36px !important;
+    }
+
+    .order-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 66px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .order-zero {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .order-active {
+      background: var(--warn-soft);
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    /* Mobile Cards alternative for field counting */
+    .mobile-cards {
+      display: none;
+    }
+
+    @media (max-width: 760px) {
+      .table-wrap {
+        display: none;
+      }
+      .mobile-cards {
+        display: grid;
+        gap: 10px;
+      }
+    }
+
+    .linen-mobile-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .linen-mobile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .linen-mobile-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .linen-mobile-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .linen-mobile-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* KPIs & Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .status-stable {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .status-vigilance {
+      background: var(--warn-soft);
+      color: #b45309;
+    }
+
+    .status-urgent {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+      width: 140px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* Order Output Box */
+    pre.order-box {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      margin: 12px 0 0;
+      overflow-x: auto;
+    }
+
+    /* Forms in History tabs */
+    .inline-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .modal ol {
+      padding-left: 18px;
+      margin: 10px 0 16px;
+    }
+
+    .modal li {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(18px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      header, nav.tabs, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🧺</div>
+        <div>
+          <h1>Calculateur Logistique Linge</h1>
+          <p>Complètement, stocks &amp; commande blanchisserie</p>
+        </div>
+      </div>
+
+      <div class="header-actions no-print">
+        <button type="button" class="btn-ghost" id="btnInstallHelp">📱 Écran d'accueil</button>
+        <button type="button" class="btn-ghost" id="btnExportJson">💾 Exporter</button>
+        <label class="btn btn-ghost" style="cursor:pointer; margin:0;">
+          📂 Importer
+          <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button type="button" class="btn-ghost" id="btnResetDemo">↺ Réinitialiser</button>
+      </div>
+    </div>
+
+    <nav class="tabs no-print" aria-label="Navigation principale">
+      <div class="tabs-inner">
+        <button type="button" class="tab-btn active" data-tab="calculateur">Calculateur Logistique</button>
+        <button type="button" class="tab-btn" data-tab="config">Configuration &amp; Rebuts</button>
+        <button type="button" class="tab-btn" data-tab="rebuts">Historique Rebuts</button>
+        <button type="button" class="tab-btn" data-tab="ajustements">Ajustements Inventaire</button>
+        <button type="button" class="tab-btn" data-tab="dashboard">Dashboard Direction</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ONGLET 1 : CALCULATEUR LOGISTIQUE -->
+    <section id="tab-calculateur" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. Activité de la période (jusqu'à la prochaine livraison)</h2>
+            <p class="card-sub">Les cases bleues (Prévisionnel) pilotent la consommation estimée avant prochaine livraison.</p>
+          </div>
+          <button type="button" class="btn-outline" id="btnCopyForecastToActual">Copier Prévisionnel → Réel</button>
+        </div>
+
+        <div class="activity-grid">
+          <div class="activity-box">
+            <div class="activity-label">Total Chambres Occupées (Départs + Recouches)</div>
+            <div class="activity-impact">Impact : serviettes de bain, toilette, tapis &amp; piscine</div>
+            <div class="dual-inputs">
+              <div>
+                <label class="field-label" for="occReel">Réel passé</label>
+                <input type="number" id="occReel" min="0" step="1" />
+              </div>
+              <div>
+                <label class="field-label" for="occPrev">Prévisionnel</label>
+                <input type="number" id="occPrev" class="input-blue" min="0" step="1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="activity-box">
+            <div class="activity-label">Nombre total de Départs de l'hôtel</div>
+            <div class="activity-impact">Impact : changement complet grands lits (draps, housses, taies)</div>
+            <div class="dual-inputs">
+              <div>
+                <label class="field-label" for="depReel">Réel passé</label>
+                <input type="number" id="depReel" min="0" step="1" />
+              </div>
+              <div>
+                <label class="field-label" for="depPrev">Prévisionnel</label>
+                <input type="number" id="depPrev" class="input-blue" min="0" step="1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="activity-box">
+            <div class="activity-label">Nombre de Départs en chambres Twin (Lits simples)</div>
+            <div class="activity-impact">Impact : changement complet petits lits (draps simples, housses)</div>
+            <div class="dual-inputs">
+              <div>
+                <label class="field-label" for="twinReel">Réel passé</label>
+                <input type="number" id="twinReel" min="0" step="1" />
+              </div>
+              <div>
+                <label class="field-label" for="twinPrev">Prévisionnel</label>
+                <input type="number" id="twinPrev" class="input-blue" min="0" step="1" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. État des lingeries &amp; commande de complètement</h2>
+            <p class="card-sub">Saisis le stock réel constaté : la commande est arrondie au conditionnement supérieur.</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="btnGenerateOrder">📋 Générer bon de commande</button>
+            <button type="button" class="btn-outline" onclick="window.print()">🖨️ Imprimer</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Article linge</th>
+                <th class="num">Stock max</th>
+                <th style="text-align:center;">Stock réel constaté</th>
+                <th class="num">Conso. prévue</th>
+                <th class="num">Rebuts</th>
+                <th class="num">Manquant</th>
+                <th class="num">Commande suggérée</th>
+              </tr>
+            </thead>
+            <tbody id="calculatorTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards" id="calculatorMobileCards"></div>
+
+        <div id="orderBoxWrapper" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:16px;">
+            <strong>Bon de commande blanchisserie prêt à envoyer</strong>
+            <button type="button" class="btn-dark" id="btnCopyOrder">Copier le texte</button>
+          </div>
+          <pre class="order-box" id="orderTextOutput"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : CONFIGURATION & REBUTS -->
+    <section id="tab-config" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Configuration des articles, capacités &amp; rebuts</h2>
+            <p class="card-sub">Règle le stock maximum, la dotation standard, les rebuts à remplacer et le conditionnement (ex. paquet de 20 taies).</p>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="syncWasteCheckbox" />
+            Ajouter automatiquement l'historique des rebuts au remplacement
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Article</th>
+                <th>Règle conso.</th>
+                <th class="num">Dotation</th>
+                <th class="num">Stock max</th>
+                <th class="num">Rebuts (15j)</th>
+                <th class="num">Conditionnement</th>
+                <th style="text-align:center;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="configTableBody"></tbody>
+          </table>
+        </div>
+
+        <form class="inline-form" id="addArticleForm" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <div>
+            <label class="field-label" for="newArtName">Nouvel article</label>
+            <input type="text" id="newArtName" placeholder="Ex. Peignoir éponge" required />
+          </div>
+          <div>
+            <label class="field-label" for="newArtDriver">Pilote conso.</label>
+            <select id="newArtDriver">
+              <option value="occupied">Chambres occupées</option>
+              <option value="departures">Départs totaux</option>
+              <option value="twins">Départs Twin</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="newArtDotation">Dotation</label>
+            <input type="number" id="newArtDotation" min="0" step="1" value="1" required />
+          </div>
+          <div>
+            <label class="field-label" for="newArtMax">Stock max</label>
+            <input type="number" id="newArtMax" min="0" step="1" value="100" required />
+          </div>
+          <div>
+            <label class="field-label" for="newArtPack">Conditionnement</label>
+            <input type="number" id="newArtPack" min="1" step="1" value="1" required />
+          </div>
+          <div>
+            <button type="submit" class="btn-primary" style="width:100%;">+ Ajouter</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : HISTORIQUE REBUTS -->
+    <section id="tab-rebuts" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Historique des rebuts &amp; pertes</h2>
+            <p class="card-sub">Enregistre les pièces tachées, déchirées ou hors d'usage.</p>
+          </div>
+        </div>
+
+        <form class="inline-form" id="wasteForm">
+          <div>
+            <label class="field-label" for="wasteDate">Date</label>
+            <input type="date" id="wasteDate" required />
+          </div>
+          <div>
+            <label class="field-label" for="wasteArticle">Article</label>
+            <select id="wasteArticle"></select>
+          </div>
+          <div>
+            <label class="field-label" for="wasteQty">Quantité</label>
+            <input type="number" id="wasteQty" min="1" step="1" value="1" required />
+          </div>
+          <div>
+            <label class="field-label" for="wasteComment">Commentaire</label>
+            <input type="text" id="wasteComment" placeholder="Tache tenace, déchirure..." />
+          </div>
+          <div>
+            <button type="submit" class="btn-primary" style="width:100%;">Enregistrer rebut</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Article</th>
+                <th class="num">Quantité</th>
+                <th>Commentaire</th>
+                <th style="text-align:center;">Suppr.</th>
+              </tr>
+            </thead>
+            <tbody id="wasteTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : AJUSTEMENTS INVENTAIRE -->
+    <section id="tab-ajustements" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Ajustements d'inventaire &amp; litiges</h2>
+            <p class="card-sub">Écarts constatés lors des inventaires ou retours blanchisserie.</p>
+          </div>
+        </div>
+
+        <form class="inline-form" id="adjForm">
+          <div>
+            <label class="field-label" for="adjDate">Date</label>
+            <input type="date" id="adjDate" required />
+          </div>
+          <div>
+            <label class="field-label" for="adjArticle">Article</label>
+            <select id="adjArticle"></select>
+          </div>
+          <div>
+            <label class="field-label" for="adjQty">Écart (+/-)</label>
+            <input type="number" id="adjQty" step="1" value="0" required />
+          </div>
+          <div>
+            <label class="field-label" for="adjComment">Commentaire</label>
+            <input type="text" id="adjComment" placeholder="Écart comptage, retour sac..." />
+          </div>
+          <div>
+            <button type="submit" class="btn-primary" style="width:100%;">Ajouter ajustement</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Article</th>
+                <th class="num">Écart</th>
+                <th>Commentaire</th>
+                <th style="text-align:center;">Suppr.</th>
+              </tr>
+            </thead>
+            <tbody id="adjTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 5 : DASHBOARD DIRECTION -->
+    <section id="tab-dashboard" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Dashboard Direction — Vue synthétique</h2>
+            <p class="card-sub">Synthèse de l'activité, des rebuts, des ajustements et du niveau de stock.</p>
+          </div>
+          <div id="globalStatusBadge"></div>
+        </div>
+
+        <div class="kpi-grid" id="dashboardKpis"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Article</th>
+                <th class="num">Stock réel</th>
+                <th class="num">Stock max</th>
+                <th class="num">Conso. prévue</th>
+                <th>Couverture stock</th>
+                <th class="num">Commande (unités / paquets)</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Installation Écran d'Accueil -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal">
+      <h2 id="installModalTitle">Ajouter sur l'écran d'accueil</h2>
+      <p style="margin:0; color:var(--muted); font-size:13.5px;">
+        Pour l'utiliser comme une application plein écran sur ton téléphone :
+      </p>
+      <ol>
+        <li><strong>Sur iPhone (Safari) :</strong> ouvre la page dans <em>Safari</em>, appuie sur le bouton <strong>Partager</strong> (carré avec flèche vers le haut), puis choisis <strong>Sur l'écran d'accueil</strong>.</li>
+        <li><strong>Sur Android (Chrome) :</strong> ouvre le menu <strong>⋮</strong> en haut à droite et appuie sur <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</li>
+      </ol>
+      <p style="margin:0 0 14px; font-size:12.5px; color:#475569; background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--border);">
+        Note : les navigateurs exigent une adresse <strong>https://</strong> (ou <em>localhost</em>) pour activer l'installation PWA complète. Si tu ouvres un fichier local directement, utilise les boutons <strong>Exporter</strong> / <strong>Importer</strong> pour sauvegarder tes données.
+      </p>
+      <div style="text-align:right;">
+        <button type="button" class="btn-dark" id="btnCloseInstallModal">Compris</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "calculateur_linge_hotel_v1";
+
+    const DEFAULT_STATE = {
+      activity: {
+        occReel: 15,
+        occPrev: 20,
+        depReel: 25,
+        depPrev: 35,
+        twinReel: 5,
+        twinPrev: 10
+      },
+      syncWasteHistory: false,
+      articles: [
+        { id: "gd", name: "Grand Drap (Double/Queen)", driver: "departures", dotation: 1, maxStock: 200, realStock: 80, waste15d: 2, packSize: 1 },
+        { id: "ghc", name: "Grande Housse de Couette (Double)", driver: "departures", dotation: 1, maxStock: 200, realStock: 75, waste15d: 1, packSize: 1 },
+        { id: "pd", name: "Petit Drap (Twin/Simple)", driver: "twins", dotation: 2, maxStock: 96, realStock: 25, waste15d: 0, packSize: 1 },
+        { id: "phc", name: "Petite Housse de Couette (Twin)", driver: "twins", dotation: 2, maxStock: 80, realStock: 20, waste15d: 0, packSize: 1 },
+        { id: "taie", name: "Taie d'oreiller", driver: "departures", dotation: 2, maxStock: 800, realStock: 140, waste15d: 5, packSize: 20 },
+        { id: "sb", name: "Grande Serviette (Bain)", driver: "occupied", dotation: 2, maxStock: 400, realStock: 90, waste15d: 4, packSize: 1 },
+        { id: "st", name: "Petite Serviette (Toilette)", driver: "occupied", dotation: 2, maxStock: 700, realStock: 85, waste15d: 6, packSize: 1 },
+        { id: "tb", name: "Tapis de bain", driver: "occupied", dotation: 1, maxStock: 100, realStock: 45, waste15d: 1, packSize: 1 },
+        { id: "sp", name: "Serviette piscine", driver: "occupied", dotation: 2, maxStock: 400, realStock: 90, waste15d: 0, packSize: 1 }
+      ],
+      wasteHistory: [],
+      adjustments: []
+    };
+
+    let state = loadState();
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneDefault(),
+          ...parsed,
+          activity: { ...DEFAULT_STATE.activity, ...(parsed.activity || {}) },
+          articles: Array.isArray(parsed.articles) && parsed.articles.length ? parsed.articles : cloneDefault().articles,
+          wasteHistory: Array.isArray(parsed.wasteHistory) ? parsed.wasteHistory : [],
+          adjustments: Array.isArray(parsed.adjustments) ? parsed.adjustments : []
+        };
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function driverLabel(driver) {
+      if (driver === "departures") return "Départs totaux";
+      if (driver === "twins") return "Départs Twin";
+      return "Chambres occupées";
+    }
+
+    function computeArticle(art) {
+      const act = state.activity;
+      const baseUnits =
+        art.driver === "departures" ? Number(act.depPrev || 0) :
+        art.driver === "twins" ? Number(act.twinPrev || 0) :
+        Number(act.occPrev || 0);
+
+      const plannedConsumption = Math.max(0, Math.round(baseUnits * Number(art.dotation || 0)));
+
+      const loggedWasteForArticle = state.wasteHistory
+        .filter((w) => w.articleId === art.id)
+        .reduce((sum, w) => sum + Number(w.qty || 0), 0);
+
+      const wasteReplacement = Math.max(0, Number(art.waste15d || 0)) +
+        (state.syncWasteHistory ? loggedWasteForArticle : 0);
+
+      const maxStock = Math.max(0, Number(art.maxStock || 0));
+      const realStock = Math.max(0, Number(art.realStock || 0));
+      const packSize = Math.max(1, Number(art.packSize || 1));
+
+      const missingUnits = Math.max(0, maxStock + plannedConsumption + wasteReplacement - realStock);
+      const suggestedPacks = Math.ceil(missingUnits / packSize);
+      const suggestedUnits = suggestedPacks * packSize;
+
+      return {
+        plannedConsumption,
+        wasteReplacement,
+        missingUnits,
+        suggestedPacks,
+        suggestedUnits,
+        packSize
+      };
+    }
+
+    function renderActivity() {
+      document.getElementById("occReel").value = state.activity.occReel;
+      document.getElementById("occPrev").value = state.activity.occPrev;
+      document.getElementById("depReel").value = state.activity.depReel;
+      document.getElementById("depPrev").value = state.activity.depPrev;
+      document.getElementById("twinReel").value = state.activity.twinReel;
+      document.getElementById("twinPrev").value = state.activity.twinPrev;
+    }
+
+    function renderCalculator() {
+      const tbody = document.getElementById("calculatorTableBody");
+      const mobileContainer = document.getElementById("calculatorMobileCards");
+      tbody.innerHTML = "";
+      mobileContainer.innerHTML = "";
+
+      state.articles.forEach((art, idx) => {
+        const c = computeArticle(art);
+        const packLabel = c.packSize > 1
+          ? `${c.suggestedPacks} paquet${c.suggestedPacks > 1 ? "s" : ""} (${c.suggestedUnits} u.)`
+          : `${c.suggestedUnits} u.`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <strong>${escapeHtml(art.name)}</strong>
+            <div style="font-size:11.5px; color:var(--muted);">${driverLabel(art.driver)} • dot. ${art.dotation}${art.packSize > 1 ? ` • col. ${art.packSize}` : ""}</div>
+          </td>
+          <td class="num">${art.maxStock}</td>
+          <td style="text-align:center;">
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="${idx}" data-delta="-1" aria-label="Diminuer ${escapeHtml(art.name)}">−</button>
+              <input type="number" class="stock-input" data-stock-idx="${idx}" min="0" step="1" value="${art.realStock}" />
+              <button type="button" class="step-btn" data-step="${idx}" data-delta="1" aria-label="Augmenter ${escapeHtml(art.name)}">+</button>
+            </div>
+          </td>
+          <td class="num">${c.plannedConsumption}</td>
+          <td class="num">${c.wasteReplacement}</td>
+          <td class="num"><strong>${c.missingUnits}</strong></td>
+          <td class="num">
+            <span class="order-badge ${c.suggestedPacks > 0 ? "order-active" : "order-zero"}">
+              ${c.suggestedPacks > 0 ? packLabel : "0"}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+
+        const mCard = document.createElement("div");
+        mCard.className = "linen-mobile-card";
+        mCard.innerHTML = `
+          <div class="linen-mobile-top">
+            <div>
+              <div class="linen-mobile-name">${escapeHtml(art.name)}</div>
+              <div class="linen-mobile-meta">Max ${art.maxStock} • Conso. ${c.plannedConsumption} • Rebuts ${c.wasteReplacement}</div>
+            </div>
+            <span class="order-badge ${c.suggestedPacks > 0 ? "order-active" : "order-zero"}">
+              ${c.suggestedPacks > 0 ? packLabel : "OK (0)"}
+            </span>
+          </div>
+          <div class="linen-mobile-bottom">
+            <span style="font-size:12.5px; font-weight:600; color:var(--muted);">Stock réel :</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="${idx}" data-delta="-1">−</button>
+              <input type="number" class="stock-input" data-stock-idx="${idx}" min="0" step="1" value="${art.realStock}" />
+              <button type="button" class="step-btn" data-step="${idx}" data-delta="1">+</button>
+            </div>
+          </div>
+        `;
+        mobileContainer.appendChild(mCard);
+      });
+
+      document.querySelectorAll("[data-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-step"));
+          const d = Number(btn.getAttribute("data-delta"));
+          state.articles[i].realStock = Math.max(0, Number(state.articles[i].realStock || 0) + d);
+          saveState();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("[data-stock-idx]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const i = Number(inp.getAttribute("data-stock-idx"));
+          state.articles[i].realStock = Math.max(0, parseInt(inp.value || "0", 10));
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderConfig() {
+      document.getElementById("syncWasteCheckbox").checked = Boolean(state.syncWasteHistory);
+      const tbody = document.getElementById("configTableBody");
+      tbody.innerHTML = "";
+
+      state.articles.forEach((art, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input type="text" data-cfg-idx="${idx}" data-field="name" value="${escapeAttr(art.name)}" style="min-width:190px; font-size:14px;" /></td>
+          <td>
+            <select data-cfg-idx="${idx}" data-field="driver" style="font-size:13px;">
+              <option value="occupied" ${art.driver === "occupied" ? "selected" : ""}>Chambres occupées</option>
+              <option value="departures" ${art.driver === "departures" ? "selected" : ""}>Départs totaux</option>
+              <option value="twins" ${art.driver === "twins" ? "selected" : ""}>Départs Twin</option>
+            </select>
+          </td>
+          <td class="num"><input type="number" data-cfg-idx="${idx}" data-field="dotation" min="0" step="1" value="${art.dotation}" style="width:70px;" /></td>
+          <td class="num"><input type="number" data-cfg-idx="${idx}" data-field="maxStock" min="0" step="1" value="${art.maxStock}" style="width:84px;" /></td>
+          <td class="num"><input type="number" data-cfg-idx="${idx}" data-field="waste15d" min="0" step="1" value="${art.waste15d}" style="width:74px;" /></td>
+          <td class="num"><input type="number" data-cfg-idx="${idx}" data-field="packSize" min="1" step="1" value="${art.packSize}" style="width:74px;" /></td>
+          <td style="text-align:center;">
+            <button type="button" class="btn-danger-soft" data-del-art="${idx}" title="Supprimer">✕</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-cfg-idx]").forEach((el) => {
+        el.addEventListener("change", () => {
+          const idx = Number(el.getAttribute("data-cfg-idx"));
+          const field = el.getAttribute("data-field");
+          if (field === "name") {
+            state.articles[idx].name = el.value.trim() || state.articles[idx].name;
+          } else if (field === "driver") {
+            state.articles[idx].driver = el.value;
+          } else if (field === "packSize") {
+            state.articles[idx].packSize = Math.max(1, parseInt(el.value || "1", 10));
+          } else {
+            state.articles[idx][field] = Math.max(0, parseInt(el.value || "0", 10));
+          }
+          saveState();
+          renderCalculator();
+          renderDashboard();
+          populateArticleSelects();
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-art]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-del-art"));
+          if (state.articles.length <= 1) {
+            showToast("Il faut garder au moins un article.");
+            return;
+          }
+          state.articles.splice(idx, 1);
+          saveState();
+          renderAll();
+          showToast("Article supprimé");
+        });
+      });
+    }
+
+    function populateArticleSelects() {
+      const optionsHtml = state.articles
+        .map((a) => `<option value="${escapeAttr(a.id)}">${escapeHtml(a.name)}</option>`)
+        .join("");
+      document.getElementById("wasteArticle").innerHTML = optionsHtml;
+      document.getElementById("adjArticle").innerHTML = optionsHtml;
+    }
+
+    function renderWaste() {
+      const tbody = document.getElementById("wasteTableBody");
+      tbody.innerHTML = "";
+      if (!state.wasteHistory.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aucun rebut enregistré.</td></tr>`;
+        return;
+      }
+      state.wasteHistory.forEach((item, idx) => {
+        const art = state.articles.find((a) => a.id === item.articleId);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(item.date)}</td>
+          <td>${escapeHtml(art ? art.name : item.articleName || "Article")}</td>
+          <td class="num"><strong>${item.qty}</strong></td>
+          <td>${escapeHtml(item.comment || "")}</td>
+          <td style="text-align:center;"><button type="button" class="btn-danger-soft" data-del-waste="${idx}">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-del-waste]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.wasteHistory.splice(Number(btn.getAttribute("data-del-waste")), 1);
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderAdjustments() {
+      const tbody = document.getElementById("adjTableBody");
+      tbody.innerHTML = "";
+      if (!state.adjustments.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aucun ajustement enregistré.</td></tr>`;
+        return;
+      }
+      state.adjustments.forEach((item, idx) => {
+        const art = state.articles.find((a) => a.id === item.articleId);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(item.date)}</td>
+          <td>${escapeHtml(art ? art.name : item.articleName || "Article")}</td>
+          <td class="num"><strong>${item.qty > 0 ? "+" + item.qty : item.qty}</strong></td>
+          <td>${escapeHtml(item.comment || "")}</td>
+          <td style="text-align:center;"><button type="button" class="btn-danger-soft" data-del-adj="${idx}">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-del-adj]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.adjustments.splice(Number(btn.getAttribute("data-del-adj")), 1);
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderDashboard() {
+      const totalWaste = state.wasteHistory.reduce((s, w) => s + Number(w.qty || 0), 0);
+      const totalAdj = state.adjustments.reduce((s, a) => s + Number(a.qty || 0), 0);
+
+      let urgentCount = 0;
+      let lowStockCount = 0;
+
+      const tbody = document.getElementById("dashboardTableBody");
+      tbody.innerHTML = "";
+
+      state.articles.forEach((art) => {
+        const c = computeArticle(art);
+        const ratio = art.maxStock > 0 ? Math.min(100, Math.round((art.realStock / art.maxStock) * 100)) : 0;
+        if (c.suggestedPacks > 0 && art.realStock < c.plannedConsumption) {
+          urgentCount++;
+        } else if (ratio < 40) {
+          lowStockCount++;
+        }
+
+        const cmdText = c.suggestedPacks > 0
+          ? (c.packSize > 1 ? `${c.suggestedUnits} u. (${c.suggestedPacks} paq.)` : `${c.suggestedUnits} u.`)
+          : "0";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(art.name)}</strong></td>
+          <td class="num">${art.realStock}</td>
+          <td class="num">${art.maxStock}</td>
+          <td class="num">${c.plannedConsumption}</td>
+          <td>
+            <span style="font-size:12px; font-weight:700;">${ratio}% du max</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${ratio}%;"></div></div>
+          </td>
+          <td class="num"><strong>${cmdText}</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      let statusHtml = `<span class="status-pill status-stable">● ÉTAT GLOBAL : STABLE</span>`;
+      if (urgentCount > 0) {
+        statusHtml = `<span class="status-pill status-urgent">● COMMANDE URGENTE (${urgentCount})</span>`;
+      } else if (lowStockCount > 0) {
+        statusHtml = `<span class="status-pill status-vigilance">● VIGILANCE STOCK BAS (${lowStockCount})</span>`;
+      }
+      document.getElementById("globalStatusBadge").innerHTML = statusHtml;
+
+      document.getElementById("dashboardKpis").innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-label">Occupation prévue</div>
+          <div class="kpi-val">${state.activity.occPrev} <span style="font-size:13px; font-weight:600; color:var(--muted);">/ ${state.activity.occReel} réel</span></div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Départs prévus</div>
+          <div class="kpi-val">${state.activity.depPrev} <span style="font-size:13px; font-weight:600; color:var(--muted);">/ ${state.activity.depReel} réel</span></div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Départs Twin prévus</div>
+          <div class="kpi-val">${state.activity.twinPrev} <span style="font-size:13px; font-weight:600; color:var(--muted);">/ ${state.activity.twinReel} réel</span></div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Rebuts enregistrés</div>
+          <div class="kpi-val">${totalWaste}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Ajustements inventaire</div>
+          <div class="kpi-val">${totalAdj > 0 ? "+" + totalAdj : totalAdj}</div>
+        </div>
+      `;
+    }
+
+    function generateOrderText() {
+      const today = new Date().toLocaleDateString("fr-FR");
+      const lines = [
+        `BON DE COMMANDE BLANCHISSERIE — ${today}`,
+        `Prévisionnel : ${state.activity.occPrev} chambres occupées | ${state.activity.depPrev} départs | ${state.activity.twinPrev} départs Twin`,
+        `--------------------------------------------------`
+      ];
+      let hasItems = false;
+      state.articles.forEach((art) => {
+        const c = computeArticle(art);
+        if (c.suggestedPacks > 0) {
+          hasItems = true;
+          const detail = c.packSize > 1
+            ? `${c.suggestedPacks} paquet(s) de ${c.packSize} = ${c.suggestedUnits} unités`
+            : `${c.suggestedUnits} unité(s)`;
+          lines.push(`• ${art.name} : ${detail}`);
+        }
+      });
+      if (!hasItems) {
+        lines.push(`Aucune commande nécessaire : tous les stocks couvrent la période.`);
+      }
+      return lines.join("\n");
+    }
+
+    function renderAll() {
+      renderActivity();
+      renderCalculator();
+      renderConfig();
+      renderWaste();
+      renderAdjustments();
+      renderDashboard();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // Events
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.getAttribute("data-tab")).classList.add("active");
+      });
+    });
+
+    ["occReel", "occPrev", "depReel", "depPrev", "twinReel", "twinPrev"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        state.activity[id] = Math.max(0, parseInt(e.target.value || "0", 10));
+        saveState();
+        renderCalculator();
+        renderDashboard();
+      });
+    });
+
+    document.getElementById("btnCopyForecastToActual").addEventListener("click", () => {
+      state.activity.occReel = state.activity.occPrev;
+      state.activity.depReel = state.activity.depPrev;
+      state.activity.twinReel = state.activity.twinPrev;
+      saveState();
+      renderAll();
+      showToast("Prévisionnel copié vers Réel passé");
+    });
+
+    document.getElementById("btnGenerateOrder").addEventListener("click", () => {
+      const box = document.getElementById("orderBoxWrapper");
+      const pre = document.getElementById("orderTextOutput");
+      pre.textContent = generateOrderText();
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("btnCopyOrder").addEventListener("click", () => {
+      const text = document.getElementById("orderTextOutput").textContent;
+      navigator.clipboard?.writeText(text).then(
+        () => showToast("Bon de commande copié"),
+        () => showToast("Sélectionne et copie le texte ci-dessus")
+      );
+    });
+
+    document.getElementById("syncWasteCheckbox").addEventListener("change", (e) => {
+      state.syncWasteHistory = e.target.checked;
+      saveState();
+      renderCalculator();
+      renderDashboard();
+    });
+
+    document.getElementById("addArticleForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newArtName").value.trim();
+      if (!name) return;
+      state.articles.push({
+        id: "art_" + Date.now(),
+        name,
+        driver: document.getElementById("newArtDriver").value,
+        dotation: Math.max(0, parseInt(document.getElementById("newArtDotation").value || "1", 10)),
+        maxStock: Math.max(0, parseInt(document.getElementById("newArtMax").value || "100", 10)),
+        realStock: 0,
+        waste15d: 0,
+        packSize: Math.max(1, parseInt(document.getElementById("newArtPack").value || "1", 10))
+      });
+      saveState();
+      renderAll();
+      e.target.reset();
+      document.getElementById("newArtDotation").value = "1";
+      document.getElementById("newArtMax").value = "100";
+      document.getElementById("newArtPack").value = "1";
+      showToast("Article ajouté");
+    });
+
+    const todayIso = new Date().toISOString().slice(0, 10);
+    document.getElementById("wasteDate").value = todayIso;
+    document.getElementById("adjDate").value = todayIso;
+
+    document.getElementById("wasteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const articleId = document.getElementById("wasteArticle").value;
+      const art = state.articles.find((a) => a.id === articleId);
+      state.wasteHistory.unshift({
+        date: document.getElementById("wasteDate").value || todayIso,
+        articleId,
+        articleName: art ? art.name : "",
+        qty: Math.max(1, parseInt(document.getElementById("wasteQty").value || "1", 10)),
+        comment: document.getElementById("wasteComment").value.trim()
+      });
+      saveState();
+      renderAll();
+      document.getElementById("wasteComment").value = "";
+      document.getElementById("wasteQty").value = "1";
+      showToast("Rebut enregistré");
+    });
+
+    document.getElementById("adjForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const articleId = document.getElementById("adjArticle").value;
+      const art = state.articles.find((a) => a.id === articleId);
+      state.adjustments.unshift({
+        date: document.getElementById("adjDate").value || todayIso,
+        articleId,
+        articleName: art ? art.name : "",
+        qty: parseInt(document.getElementById("adjQty").value || "0", 10),
+        comment: document.getElementById("adjComment").value.trim()
+      });
+      saveState();
+      renderAll();
+      document.getElementById("adjComment").value = "";
+      document.getElementById("adjQty").value = "0";
+      showToast("Ajustement enregistré");
+    });
+
+    // Export / Import / Reset
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `calculateur-linge-${todayIso}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Sauvegarde JSON exportée");
+    });
+
+    document.getElementById("inputImportJson").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!Array.isArray(parsed.articles)) throw new Error("Format invalide");
+          state = {
+            ...cloneDefault(),
+            ...parsed,
+            activity: { ...DEFAULT_STATE.activity, ...(parsed.activity || {}) }
+          };
+          saveState();
+          renderAll();
+          showToast("Données importées");
+        } catch (err) {
+          showToast("Fichier JSON invalide");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnResetDemo").addEventListener("click", () => {
+      state = cloneDefault();
+      saveState();
+      renderAll();
+      showToast("Valeurs initiales restaurées");
+    });
+
+    // Modal install
+    const installModal = document.getElementById("installModal");
+    document.getElementById("btnInstallHelp").addEventListener("click", () => installModal.classList.add("open"));
+    document.getElementById("btnCloseInstallModal").addEventListener("click", () => installModal.classList.remove("open"));
+    installModal.addEventListener("click", (e) => {
+      if (e.target === installModal) installModal.classList.remove("open");
+    });
+
+    populateArticleSelects();
+    renderAll();
+  </script>
+</body>
+</html>
